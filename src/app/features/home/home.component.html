@@ -1,0 +1,219 @@
+<section class="hero">
+  <div class="container">
+    <div class="hero__content">
+      <span class="hero__badge">Asociación sin ánimo de lucro</span>
+      <h1 class="hero__title">Huellas de Esperanza</h1>
+      <p class="hero__text">
+        Somos una asociación dedicada a conectar perros de terapia certificados con
+        personas que más lo necesitan: niños en hospitales, familias con TEA y
+        personas mayores en residencias. Nuestro equipo humano y canino trabaja con
+        cariño, formación y respeto para aportar bienestar emocional de forma
+        gratuita a la comunidad.
+      </p>
+    </div>
+    <figure class="hero__figure">
+      <img
+        class="hero__image"
+        src="https://images.unsplash.com/photo-1632498301446-5f78baad40d0?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="Voluntaria abrazando a un perro golden retriever de terapia"
+        width="764"
+        height="955"
+        loading="eager"
+      />
+    </figure>
+  </div>
+</section>
+
+<section class="forms-section">
+  <div class="container forms-grid">
+    <article class="form-card card">
+      <header class="form-card__header">
+        <svg
+          class="form-card__icon-svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
+          />
+        </svg>
+        <h2>Solicitar servicios gratuitos</h2>
+        <p>
+          Si representas un hospital, centro educativo o residencia, cuéntanos tus
+          necesidades y te contactaremos.
+        </p>
+      </header>
+      <form
+        class="form-card__body"
+        [formGroup]="serviciosForm"
+        (ngSubmit)="onSolicitarServicios()"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="servicio-nombre">Nombre del centro / contacto</label>
+          <input
+            id="servicio-nombre"
+            type="text"
+            formControlName="nombre"
+            placeholder="Ej. Hospital San Rafael"
+          />
+          @if (isInvalid(serviciosForm, 'nombre')) {
+            @if (serviciosForm.get('nombre')?.hasError('required')) {
+              <span class="form-error">Este campo es obligatorio.</span>
+            }
+            @if (serviciosForm.get('nombre')?.hasError('pattern')) {
+              <span class="form-error">Solo se permiten letras y espacios.</span>
+            }
+          }
+        </div>
+        <div class="form-group">
+          <label for="servicio-email">Correo electrónico</label>
+          <input
+            id="servicio-email"
+            type="email"
+            formControlName="email"
+            placeholder="contacto@centro.es"
+          />
+          @if (isInvalid(serviciosForm, 'email')) {
+            @if (serviciosForm.get('email')?.hasError('required')) {
+              <span class="form-error">Este campo es obligatorio.</span>
+            }
+            @if (serviciosForm.get('email')?.hasError('email')) {
+              <span class="form-error">Introduce un correo electrónico válido.</span>
+            }
+          }
+        </div>
+        <div class="form-group">
+          <label for="servicio-tipo">Tipo de servicio</label>
+          <select id="servicio-tipo" formControlName="tipo">
+            <option value="">Selecciona una opción</option>
+            <option value="hospital">Niños en hospitales</option>
+            <option value="autismo">Apoyo autismo</option>
+            <option value="mayores">Asistencia mayores</option>
+          </select>
+          @if (isInvalid(serviciosForm, 'tipo')) {
+            <span class="form-error">Debes seleccionar un tipo de servicio.</span>
+          }
+        </div>
+        <div class="form-group">
+          <label for="servicio-mensaje">Mensaje</label>
+          <textarea
+            id="servicio-mensaje"
+            formControlName="mensaje"
+            placeholder="Describe brevemente tu solicitud..."
+          ></textarea>
+          @if (isInvalid(serviciosForm, 'mensaje')) {
+            <span class="form-error">Este campo es obligatorio.</span>
+          }
+        </div>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="serviciosForm.invalid"
+        >
+          Enviar solicitud
+        </button>
+      </form>
+    </article>
+
+    <article class="form-card card">
+      <header class="form-card__header">
+        <svg
+          class="form-card__icon-svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+          />
+        </svg>
+        <h2>Guías voluntarios</h2>
+        <p>
+          ¿Quieres colaborar como voluntario/a? Déjanos tus datos y te enviaremos
+          nuestra guía de buenas prácticas.
+        </p>
+      </header>
+      <form
+        class="form-card__body"
+        [formGroup]="voluntariosForm"
+        (ngSubmit)="onGuiaVoluntarios()"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="voluntario-nombre">Nombre completo</label>
+          <input
+            id="voluntario-nombre"
+            type="text"
+            formControlName="nombre"
+            placeholder="Tu nombre"
+          />
+          @if (isInvalid(voluntariosForm, 'nombre')) {
+            @if (voluntariosForm.get('nombre')?.hasError('required')) {
+              <span class="form-error">Este campo es obligatorio.</span>
+            }
+            @if (voluntariosForm.get('nombre')?.hasError('pattern')) {
+              <span class="form-error">Solo se permiten letras y espacios.</span>
+            }
+          }
+        </div>
+        <div class="form-group">
+          <label for="voluntario-email">Correo electrónico</label>
+          <input
+            id="voluntario-email"
+            type="email"
+            formControlName="email"
+            placeholder="tu@email.com"
+          />
+          @if (isInvalid(voluntariosForm, 'email')) {
+            @if (voluntariosForm.get('email')?.hasError('required')) {
+              <span class="form-error">Este campo es obligatorio.</span>
+            }
+            @if (voluntariosForm.get('email')?.hasError('email')) {
+              <span class="form-error">Introduce un correo electrónico válido.</span>
+            }
+          }
+        </div>
+        <div class="form-group">
+          <label for="voluntario-telefono">Teléfono</label>
+          <input
+            id="voluntario-telefono"
+            type="tel"
+            formControlName="telefono"
+            placeholder="+34 600 000 000"
+          />
+          @if (isInvalid(voluntariosForm, 'telefono')) {
+            <span class="form-error">Este campo es obligatorio.</span>
+          }
+        </div>
+        <div class="form-group">
+          <label for="voluntario-motivacion">¿Por qué quieres colaborar?</label>
+          <textarea
+            id="voluntario-motivacion"
+            formControlName="motivacion"
+            placeholder="Cuéntanos tu motivación..."
+          ></textarea>
+          @if (isInvalid(voluntariosForm, 'motivacion')) {
+            <span class="form-error">Este campo es obligatorio.</span>
+          }
+        </div>
+        <button
+          type="submit"
+          class="btn btn-secondary"
+          [disabled]="voluntariosForm.invalid"
+        >
+          Solicitar guía
+        </button>
+      </form>
+    </article>
+  </div>
+</section>

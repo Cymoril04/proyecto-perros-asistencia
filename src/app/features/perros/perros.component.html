@@ -1,0 +1,51 @@
+<div class="container">
+  <a routerLink="/especialidades" class="back-link">← Volver a especialidades</a>
+
+  @if (especialidad) {
+    <header class="page-header">
+      <div
+        class="page-header__icon"
+        [class.page-header__icon--image]="especialidad.icono.startsWith('http')"
+      >
+        @if (especialidad.icono.startsWith('http')) {
+          <img [src]="especialidad.icono" [alt]="especialidad.titulo" loading="lazy" />
+        } @else {
+          <span aria-hidden="true">{{ especialidad.icono }}</span>
+        }
+      </div>
+      <h1 class="page-title">{{ especialidad.titulo | uppercase }}</h1>
+      <p class="page-subtitle">{{ especialidad.descripcion }}</p>
+    </header>
+
+    @if (perros.length > 0) {
+      <div class="perros-grid">
+        @for (perro of perros; track perro.id) {
+          <article class="perro-card card">
+            <div class="perro-card__image-wrap">
+              <img
+                [src]="perro.imagenUrl"
+                [alt]="'Foto de ' + perro.nombre"
+                class="perro-card__image"
+                loading="lazy"
+              />
+              <span class="perro-card__badge">{{ perro.edad | anios }}</span>
+            </div>
+            <div class="perro-card__body">
+              <h2 class="perro-card__nombre">{{ perro.nombre | uppercase }}</h2>
+              <p class="perro-card__raza">{{ perro.raza }}</p>
+              <p class="perro-card__experiencia">
+                <strong>{{ perro.anosExperiencia | anios }}</strong> de experiencia
+              </p>
+              <p class="perro-card__personalidad">{{ perro.descripcionPersonalidad }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="empty-message">No hay perros asignados a esta especialidad todavía.</p>
+    }
+  } @else {
+    <p class="empty-message">Especialidad no encontrada.</p>
+    <a routerLink="/especialidades" class="btn btn-primary">Ver especialidades</a>
+  }
+</div>

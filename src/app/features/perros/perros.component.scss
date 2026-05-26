@@ -1,0 +1,118 @@
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  color: var(--color-cyan-dark);
+  transition: color var(--transition);
+}
+
+.back-link:hover {
+  color: var(--color-cyan);
+}
+
+.page-header__icon {
+  font-size: 3.35rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.page-header__icon--image {
+  width: 107px;
+  height: 107px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.page-header__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.perros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.perro-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.perro-card__image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.perro-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.perro-card:hover .perro-card__image {
+  transform: scale(1.03);
+}
+
+.perro-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.perro-card__body {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.perro-card__nombre {
+  font-size: 1.2rem;
+  margin-bottom: 0.15rem;
+  color: var(--color-text);
+}
+
+.perro-card__raza {
+  font-size: 0.9rem;
+  color: var(--color-cyan-dark);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.perro-card__experiencia {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.perro-card__experiencia strong {
+  color: var(--color-text);
+}
+
+.perro-card__personalidad {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.empty-message {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}

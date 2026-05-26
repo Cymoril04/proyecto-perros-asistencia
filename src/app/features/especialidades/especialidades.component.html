@@ -1,0 +1,33 @@
+<div class="container">
+  <header class="page-header">
+    <h1 class="page-title">Nuestras especialidades</h1>
+    <p class="page-subtitle">
+      Cada área cuenta con perros formados específicamente para ese entorno. Elige
+      una especialidad para conocer a nuestro equipo canino.
+    </p>
+  </header>
+
+  <div class="especialidades-grid">
+    @for (esp of especialidades; track esp.id) {
+      <article class="especialidad-card card">
+        <div class="especialidad-card__banner">
+          @if (esp.icono.startsWith('http')) {
+            <img [src]="esp.icono" [alt]="esp.titulo" loading="lazy" />
+          } @else {
+            <span class="especialidad-card__emoji" aria-hidden="true">{{ esp.icono }}</span>
+          }
+        </div>
+        <div class="especialidad-card__body">
+          <h2 class="especialidad-card__title">{{ esp.titulo | uppercase }}</h2>
+          <p class="especialidad-card__desc">{{ esp.descripcion }}</p>
+          <a
+            [routerLink]="['/especialidades', esp.id, 'perros']"
+            class="btn btn-primary especialidad-card__btn"
+          >
+            Ver Perros
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+</div>
